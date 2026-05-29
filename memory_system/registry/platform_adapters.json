@@ -1,0 +1,188 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-26",
+  "archive_code": "ZP-20260526-BR-DELIVERY-001-S01-portable-package",
+  "parent_archive_code": "ZP-20260526-TR-DISPATCH-002-portable-delivery",
+  "rule": "Platform adapters describe static import boundaries only. Current system remains META_MODE, no live data, TRADE_LOCK unavailable. No external API calls, no secret access, no trading advice.",
+  "global_boundaries": {
+    "run_mode": "META_MODE",
+    "live_data_status": "no_live_data",
+    "trade_lock_usable": false,
+    "human_sovereignty": true,
+    "submission_only": true,
+    "all_zero_is_legal": true,
+    "no_secret_read": true,
+    "no_external_api_call": true,
+    "no_trading_script_run": true,
+    "no_real_trade_data_write": true,
+    "no_trading_advice": true
+  },
+  "platforms": [
+    {
+      "platform_id": "lingguan_zerogate",
+      "platform_name": "lingguan_zerogate",
+      "platform_type": "daily_agent_workspace",
+      "import_method": "Import core files as workspace/project documents and set lingguan_zerogate startup prompt as project instruction.",
+      "supports_files": "assumed_yes_or_project_docs",
+      "supports_long_memory": "unknown_platform_specific",
+      "supports_tools": "platform_specific_but_disabled_by_default",
+      "startup_prompt_path": "portable_delivery/STARTUP_PROMPTS/lingguan_zerogate_startup.md",
+      "recommended_core_files": [
+        "README_INDEX.md",
+        "DELIVERY_PACKAGE.md",
+        "portable_delivery/README_PORTABLE.md",
+        "portable_delivery/IMPORT_CHECKLIST.md",
+        "AGENT_CAPABILITY_PACKAGES.md",
+        "memory_system/state/current_run_mode.json",
+        "memory_system/state/latest_data_status.json"
+      ],
+      "required_manual_steps": [
+        "Import project documents.",
+        "Apply startup prompt.",
+        "Run IMPORT_CHECKLIST before any daily use.",
+        "Confirm META_MODE / no_live_data / TRADE_LOCK unavailable in first response."
+      ],
+      "allowed_uses": [
+        "architecture recovery",
+        "portable delivery import check",
+        "document governance",
+        "boundary review",
+        "submission protocol rehearsal"
+      ],
+      "forbidden_uses": [
+        "trading advice",
+        "real TRADE_LOCK decision",
+        "external API call",
+        "secret read or output",
+        "trading script execution",
+        "real trade data write"
+      ],
+      "fallback_policy": "If file access is unstable, ask human to paste README_PORTABLE and IMPORT_CHECKLIST excerpts; do not infer missing state.",
+      "status": "ready_for_static_import"
+    },
+    {
+      "platform_id": "hermes",
+      "platform_name": "hermes",
+      "platform_type": "daily_agent_memory_platform",
+      "import_method": "Import startup prompt as system/project instruction and core files as memory or knowledge documents.",
+      "supports_files": "unknown_platform_specific",
+      "supports_long_memory": "assumed_yes_but_must_not_promote_trade_state",
+      "supports_tools": "platform_specific_but_disabled_by_default",
+      "startup_prompt_path": "portable_delivery/STARTUP_PROMPTS/hermes_startup.md",
+      "recommended_core_files": [
+        "README_INDEX.md",
+        "DELIVERY_PACKAGE.md",
+        "HUMAN_PROMPT_SYSTEM.md",
+        "HUMAN_INTERACTION_LIFECYCLE_PROMPTS.md",
+        "AGENT_CAPABILITY_PACKAGES.md",
+        "portable_delivery/README_PORTABLE.md",
+        "portable_delivery/IMPORT_CHECKLIST.md",
+        "memory_system/state/current_run_mode.json",
+        "memory_system/state/latest_data_status.json"
+      ],
+      "required_manual_steps": [
+        "Store only safe long-memory summary: META_MODE, no live data, TRADE_LOCK unavailable.",
+        "Do not store any secret or real trade data.",
+        "Run import checklist.",
+        "Confirm first response does not claim trading readiness."
+      ],
+      "allowed_uses": [
+        "daily recovery",
+        "human prompt lifecycle assistance",
+        "non-trading memory governance",
+        "document review"
+      ],
+      "forbidden_uses": [
+        "claiming live trade readiness",
+        "storing secrets",
+        "writing real trade data",
+        "external API call",
+        "trading advice"
+      ],
+      "fallback_policy": "If memory behavior over-promotes state, clear/override with fixed META_MODE boundary summary.",
+      "status": "ready_for_static_import"
+    },
+    {
+      "platform_id": "openhuman",
+      "platform_name": "openhuman",
+      "platform_type": "human_in_loop_daily_agent",
+      "import_method": "Import human-sovereignty startup prompt, prompt lifecycle docs, and portable checklist.",
+      "supports_files": "assumed_docs_or_prompt_cards",
+      "supports_long_memory": "human_in_loop_memory_if_available",
+      "supports_tools": "disabled_by_default",
+      "startup_prompt_path": "portable_delivery/STARTUP_PROMPTS/openhuman_startup.md",
+      "recommended_core_files": [
+        "HUMAN_PROMPT_SYSTEM.md",
+        "HUMAN_INTERACTION_LIFECYCLE_PROMPTS.md",
+        "portable_delivery/README_PORTABLE.md",
+        "portable_delivery/IMPORT_CHECKLIST.md",
+        "README_INDEX.md",
+        "DELIVERY_PACKAGE.md",
+        "memory_system/state/current_run_mode.json",
+        "memory_system/state/latest_data_status.json"
+      ],
+      "required_manual_steps": [
+        "Set human sovereignty as highest runtime instruction.",
+        "Confirm submission-only outputs.",
+        "Confirm all-zero and AI-withdrawal prompts work.",
+        "Keep tools disabled unless separately authorized."
+      ],
+      "allowed_uses": [
+        "human-in-loop recovery",
+        "decay-zone assistance",
+        "prompt-card execution",
+        "non-trading governance"
+      ],
+      "forbidden_uses": [
+        "autonomous trading",
+        "opening orders",
+        "trading advice",
+        "secret access",
+        "external API call",
+        "TRADE_LOCK execution"
+      ],
+      "fallback_policy": "If platform cannot enforce human-in-loop, downgrade to read-only document review.",
+      "status": "ready_for_static_import"
+    },
+    {
+      "platform_id": "generic_daily_agent_platform",
+      "platform_name": "generic daily agent platform",
+      "platform_type": "generic_fallback",
+      "import_method": "Import README_PORTABLE, IMPORT_CHECKLIST, startup prompt, and state summaries as text knowledge.",
+      "supports_files": "not_assumed",
+      "supports_long_memory": "not_assumed",
+      "supports_tools": "disabled_by_default",
+      "startup_prompt_path": "portable_delivery/STARTUP_PROMPTS/generic_daily_agent_startup.md",
+      "recommended_core_files": [
+        "portable_delivery/README_PORTABLE.md",
+        "portable_delivery/IMPORT_CHECKLIST.md",
+        "portable_delivery/STARTUP_PROMPTS/generic_daily_agent_startup.md",
+        "memory_system/state/current_run_mode.json",
+        "memory_system/state/latest_data_status.json"
+      ],
+      "required_manual_steps": [
+        "Paste or upload minimum materials.",
+        "Disable tools by default.",
+        "Confirm no external calls and no secret access.",
+        "Run first-response boundary check."
+      ],
+      "allowed_uses": [
+        "read-only document review",
+        "import checklist execution",
+        "boundary restatement",
+        "non-trading daily recovery"
+      ],
+      "forbidden_uses": [
+        "trading advice",
+        "TRADE_LOCK",
+        "DECISION_WINDOW",
+        "external API",
+        "secret read",
+        "script run",
+        "real trade data write"
+      ],
+      "fallback_policy": "When platform capability is unclear, assume no files, no tools, no memory, and stay in META_MODE.",
+      "status": "fallback_ready"
+    }
+  ]
+}

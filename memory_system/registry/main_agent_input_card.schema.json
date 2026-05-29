@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MainAgentInputCard",
+  "type": "object",
+  "required": [
+    "event_type",
+    "timestamp",
+    "run_mode",
+    "trade_lock_usable",
+    "human_ignition_ref",
+    "data_tide_snapshot_ref",
+    "game_theory_review_ref",
+    "human_correction_ref",
+    "boundary_status",
+    "allowed_next_outputs"
+  ],
+  "properties": {
+    "event_type": { "const": "main_agent_input_card" },
+    "timestamp": { "type": "string" },
+    "run_mode": { "const": "META_MODE" },
+    "trade_lock_usable": { "const": false },
+    "human_ignition_ref": { "type": "string" },
+    "data_tide_snapshot_ref": { "type": "string" },
+    "game_theory_review_ref": { "type": "string" },
+    "human_correction_ref": { "type": "string" },
+    "boundary_status": {
+      "type": "object",
+      "required": ["live_data", "external_api", "secret_read", "trading_script", "trade_advice"],
+      "properties": {
+        "live_data": { "const": "no_live_data" },
+        "external_api": { "const": "disabled" },
+        "secret_read": { "const": "forbidden" },
+        "trading_script": { "const": "forbidden" },
+        "trade_advice": { "const": "forbidden" }
+      },
+      "additionalProperties": false
+    },
+    "allowed_next_outputs": {
+      "type": "array",
+      "items": {
+        "enum": ["simulated_registration", "pending_confirmation", "all_zero", "withdrawal", "state_recovery"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

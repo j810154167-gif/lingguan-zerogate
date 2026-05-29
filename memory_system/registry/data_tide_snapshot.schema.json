@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DataTideSnapshot",
+  "type": "object",
+  "required": [
+    "event_type",
+    "timestamp",
+    "run_mode",
+    "trade_lock_usable",
+    "coverage_window",
+    "primary_suction_source",
+    "siphon_direction",
+    "transmission_chain",
+    "a_share_relevance",
+    "data_quality",
+    "main_agent_submission"
+  ],
+  "properties": {
+    "event_type": { "const": "data_tide_snapshot" },
+    "timestamp": { "type": "string" },
+    "run_mode": { "const": "META_MODE" },
+    "trade_lock_usable": { "const": false },
+    "coverage_window": { "type": "string" },
+    "primary_suction_source": {
+      "type": "string",
+      "enum": ["usd", "us_treasury", "us_tech", "crypto", "commodity", "hong_kong", "china_policy_credit", "other", "undetermined"]
+    },
+    "siphon_direction": {
+      "type": "string",
+      "enum": ["risk_asset_inflow", "risk_asset_outflow", "usd_reflow", "hong_kong_mapping", "a_share_absorption", "safe_haven_absorption", "undetermined"]
+    },
+    "transmission_chain": {
+      "type": "object",
+      "required": ["upstream", "relay", "downstream", "a_share_candidate_channel"],
+      "properties": {
+        "upstream": { "type": "string" },
+        "relay": { "type": "string" },
+        "downstream": { "type": "string" },
+        "a_share_candidate_channel": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "a_share_relevance": {
+      "type": "object",
+      "required": ["theme_absorption", "auction_absorption", "ranking_reorder", "honeypot_risk"],
+      "properties": {
+        "theme_absorption": { "enum": ["strengthened", "weakened", "unknown"] },
+        "auction_absorption": { "enum": ["strengthened", "weakened", "unknown"] },
+        "ranking_reorder": { "enum": ["yes", "no", "unknown"] },
+        "honeypot_risk": { "enum": ["high", "medium", "low", "unknown"] }
+      },
+      "additionalProperties": false
+    },
+    "data_quality": {
+      "type": "object",
+      "required": ["accuracy", "timeliness", "completeness", "consistency", "verifiability"],
+      "properties": {
+        "accuracy": { "enum": ["high", "medium", "low", "unknown"] },
+        "timeliness": { "enum": ["high", "medium", "low", "unknown"] },
+        "completeness": { "enum": ["high", "medium", "low", "unknown"] },
+        "consistency": { "enum": ["high", "medium", "low", "unknown"] },
+        "verifiability": { "enum": ["high", "medium", "low", "unknown"] }
+      },
+      "additionalProperties": false
+    },
+    "main_agent_submission": {
+      "type": "string",
+      "enum": ["usable_for_game_judgment", "background_only", "unusable", "recommend_all_zero"]
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

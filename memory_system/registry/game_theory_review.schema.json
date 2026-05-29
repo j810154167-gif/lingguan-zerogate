@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GameTheoryReview",
+  "type": "object",
+  "required": [
+    "event_type",
+    "timestamp",
+    "run_mode",
+    "trade_lock_usable",
+    "input_refs",
+    "probe_risk",
+    "signal_cost_level",
+    "honeypot_risk",
+    "betrayal_risk",
+    "low_cost_info_downgraded",
+    "perfect_opportunity_downgraded",
+    "repeated_path_exposure",
+    "conclusion"
+  ],
+  "properties": {
+    "event_type": { "const": "game_theory_review" },
+    "timestamp": { "type": "string" },
+    "run_mode": { "const": "META_MODE" },
+    "trade_lock_usable": { "const": false },
+    "input_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "probe_risk": { "enum": ["high", "medium", "low", "unknown"] },
+    "signal_cost_level": { "enum": ["high", "medium", "low", "unknown"] },
+    "honeypot_risk": { "enum": ["high", "medium", "low", "unknown"] },
+    "betrayal_risk": { "enum": ["high", "medium", "low", "unknown"] },
+    "low_cost_info_downgraded": { "enum": ["yes", "no", "unknown"] },
+    "perfect_opportunity_downgraded": { "enum": ["yes", "no", "unknown"] },
+    "repeated_path_exposure": { "enum": ["yes", "no", "unknown"] },
+    "conclusion": {
+      "type": "string",
+      "enum": ["submit_to_main_agent", "background_only", "unusable", "recommend_all_zero"]
+    },
+    "reason": { "type": "string" }
+  },
+  "additionalProperties": false
+}

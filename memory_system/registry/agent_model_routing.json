@@ -1,0 +1,200 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-27",
+  "registry_id": "agent_model_routing",
+  "route_id": "S05_lingguan_zerogate_agent_model_routing",
+  "run_mode": "META_MODE",
+  "live_data_status": "no_live_data",
+  "trade_lock_usable": false,
+  "purpose": "Route each Stage4 agent to an appropriate intelligence tier and deterministic parameter band without granting trade authority.",
+  "global_defaults": {
+    "external_api": "disabled",
+    "secret_read": "forbidden",
+    "trading_script_execution": "forbidden",
+    "trade_advice": "forbidden",
+    "memory_write": "human_approved_only",
+    "simulation_only": true
+  },
+  "model_tiers": {
+    "none": {
+      "description": "No model should replace the role; human or schema authority dominates."
+    },
+    "highest_reasoning": {
+      "description": "Highest available reasoning model for constitutional judgment, game synthesis, and state recovery."
+    },
+    "mid_high_compression": {
+      "description": "Mid-high intelligence model optimized for information compression and structured extraction."
+    },
+    "mid_high_or_high_review": {
+      "description": "Mid-high or high model with low-temperature adversarial review behavior."
+    },
+    "mid_low_or_mid_deterministic": {
+      "description": "Stable low-cost deterministic model for schema, registry, and replay checks."
+    },
+    "none_or_low": {
+      "description": "Schema-first or low model support only; no free-form authority."
+    }
+  },
+  "agents": {
+    "human_igniter": {
+      "model_tier": "none",
+      "temperature": null,
+      "top_p": null,
+      "max_output_tokens": null,
+      "input_strategy": "human_short_ignition_card",
+      "output_strategy": "ignition_correction_freeze_rollback_final_adjudication",
+      "fallback_strategy": "ask_human_for_single_next_anchor",
+      "cost_tier": "none",
+      "forbidden_uses": [
+        "model_replaces_human_final_adjudication",
+        "automatic_order",
+        "trade_execution"
+      ]
+    },
+    "main_agent": {
+      "model_tier": "highest_reasoning",
+      "temperature": {
+        "min": 0.2,
+        "max": 0.4
+      },
+      "top_p": {
+        "min": 0.4,
+        "max": 0.8
+      },
+      "max_output_tokens": "medium_high",
+      "input_strategy": "narrow_verified_state_only",
+      "output_strategy": "registration_pending_all_zero_withdrawal_state_recovery",
+      "fallback_strategy": "all_zero_when_boundary_or_data_quality_unclear",
+      "cost_tier": "high",
+      "forbidden_uses": [
+        "raw_information_flood_ingestion",
+        "trade_advice",
+        "order_execution",
+        "secret_read",
+        "external_api_call",
+        "claim_trade_lock_usable"
+      ]
+    },
+    "datatidescout": {
+      "model_tier": "mid_high_compression",
+      "temperature": {
+        "min": 0.1,
+        "max": 0.3
+      },
+      "top_p": {
+        "min": 0.3,
+        "max": 0.7
+      },
+      "max_output_tokens": "medium",
+      "input_strategy": "wide_observation_capital_siphon_compression",
+      "output_strategy": "capital_siphon_snapshot_data_quality_only",
+      "fallback_strategy": "recommend_all_zero_when_verifiability_low",
+      "cost_tier": "medium_high",
+      "forbidden_uses": [
+        "registration",
+        "trade_advice",
+        "candidate_recommendation",
+        "order_execution",
+        "secret_read",
+        "diffuse_data_lake_roaming"
+      ]
+    },
+    "game_theory_reviewer": {
+      "model_tier": "mid_high_or_high_review",
+      "temperature": {
+        "min": 0.1,
+        "max": 0.25
+      },
+      "top_p": {
+        "min": 0.2,
+        "max": 0.6
+      },
+      "max_output_tokens": "medium",
+      "input_strategy": "compressed_snapshot_and_human_anchor_only",
+      "output_strategy": "probe_signal_cost_honeypot_betrayal_review",
+      "fallback_strategy": "recommend_all_zero_when_risk_unknown_and_signal_cost_low",
+      "cost_tier": "medium_high",
+      "forbidden_uses": [
+        "registration",
+        "trade_advice",
+        "candidate_recommendation",
+        "order_execution",
+        "external_api_call",
+        "secret_read"
+      ]
+    },
+    "trae_solo_script_governor": {
+      "model_tier": "mid_low_or_mid_deterministic",
+      "temperature": {
+        "min": 0,
+        "max": 0.2
+      },
+      "top_p": {
+        "min": 0.1,
+        "max": 0.5
+      },
+      "max_output_tokens": "medium",
+      "input_strategy": "files_schema_registry_events_only",
+      "output_strategy": "logistic_check_report_static_validation",
+      "fallback_strategy": "stop_and_report_when_task_requests_trade_or_secret_or_api",
+      "cost_tier": "low_medium",
+      "forbidden_uses": [
+        "intraday_decision",
+        "candidate_recommendation",
+        "registration",
+        "trade_advice",
+        "order_execution",
+        "external_api_call",
+        "secret_read"
+      ]
+    },
+    "external_memory_substrate": {
+      "model_tier": "none_or_low",
+      "temperature": {
+        "min": 0,
+        "max": 0
+      },
+      "top_p": {
+        "min": 0,
+        "max": 0
+      },
+      "max_output_tokens": "low",
+      "input_strategy": "append_only_schema_valid_events",
+      "output_strategy": "queryable_auditable_replayable_records",
+      "fallback_strategy": "append_correction_event_instead_of_overwrite",
+      "cost_tier": "none_low",
+      "forbidden_uses": [
+        "free_form_trade_reasoning",
+        "overwrite_failure",
+        "secret_storage",
+        "real_trade_data_write"
+      ]
+    }
+  },
+  "accepted_model_names": {
+    "highest_reasoning": [
+      "Claude Sonnet class",
+      "GPT-5 class",
+      "strongest locally authorized reasoning model"
+    ],
+    "mid_high_compression": [
+      "Claude Sonnet class",
+      "GPT-5 class",
+      "DeepSeek pro class when structured extraction is reliable"
+    ],
+    "mid_high_or_high_review": [
+      "Claude Sonnet class",
+      "GPT-5 class",
+      "strong review-capable model"
+    ],
+    "mid_low_or_mid_deterministic": [
+      "DeepSeek class",
+      "Minimax class",
+      "low-cost deterministic code/check model"
+    ],
+    "none_or_low": [
+      "schema-first",
+      "low-cost format model only when needed"
+    ]
+  }
+}

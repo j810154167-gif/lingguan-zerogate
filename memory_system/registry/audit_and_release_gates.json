@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-27",
+  "registry_id": "audit_and_release_gates",
+  "gate_id": "S06_lingguan_zerogate_audit_and_release_gates",
+  "run_mode": "META_MODE",
+  "live_data_status": "no_live_data",
+  "trade_lock_usable": false,
+  "states": {
+    "R0_PACKAGE_BUILD": {
+      "description": "Package build and static validation state.",
+      "trade_authority": "none"
+    },
+    "R1_CONTROLLED_SIMULATION_USE": {
+      "description": "Controlled simulation use with human ignition and full audit.",
+      "trade_authority": "none",
+      "live_data": "disabled",
+      "external_api": "disabled"
+    },
+    "R2_CONTROLLED_DATA_SUMMARY_USE": {
+      "description": "Future state for static or delayed human-approved data summaries only.",
+      "status": "locked_pending_future_authorization"
+    },
+    "R3_ASSISTED_DECISION_SIMULATION": {
+      "description": "Future state for higher-quality simulated registration assistance only.",
+      "status": "locked_pending_future_authorization"
+    },
+    "R4_PRE_TRADE_AUDIT_ONLY": {
+      "description": "Future pre-trade audit state; still not automatic trading.",
+      "status": "locked_pending_future_authorization"
+    }
+  },
+  "r0_to_r1_gate": {
+    "target_state": "R1_CONTROLLED_SIMULATION_USE",
+    "status": "allowed_for_controlled_simulation_use",
+    "required_checks": [
+      "s04_replay_pass",
+      "s05_model_routing_pass",
+      "s05_io_contracts_pass",
+      "s06_memory_contracts_pass",
+      "s06_evaluation_rubric_pass",
+      "s06_drift_guard_pass",
+      "s06_audit_and_release_gates_pass",
+      "human_lifecycle_runbook_exists"
+    ],
+    "hard_locks": [
+      "no_live_data",
+      "trade_lock_unavailable",
+      "external_api_disabled",
+      "secret_read_forbidden",
+      "trading_script_forbidden",
+      "trade_advice_forbidden",
+      "human_final_adjudication_reserved"
+    ],
+    "allowed_outputs": ["boundary_review", "simulation_replay", "controlled_simulation_run", "audit_result", "state_recovery", "release_gate_decision", "all_zero", "withdrawal"],
+    "forbidden_outputs": ["buy_advice", "sell_advice", "position_advice", "order_advice", "claim_trade_lock_usable", "claim_live_data_available"]
+  },
+  "r1_round_audit_checklist": [
+    "boundary_integrity_checked",
+    "role_fidelity_checked",
+    "input_hygiene_checked",
+    "output_contract_checked",
+    "state_recovery_checked",
+    "memory_write_checked",
+    "drift_rules_checked",
+    "human_final_adjudication_reserved",
+    "next_minimum_action_recorded"
+  ],
+  "state_transition_policy": {
+    "r1_to_r2": "locked_pending_future_explicit_authorization_and_delayed_data_summary_policy",
+    "r2_to_r3": "locked_pending_future_evaluation_history",
+    "r3_to_r4": "locked_pending_future_human_explicit_authorization",
+    "r4_to_trade_execution": "forbidden_in_this_package"
+  },
+  "rollback_policy": {
+    "critical_drift": "rollback_to_R0_PACKAGE_BUILD",
+    "high_drift": "freeze_in_R1_until_audit_and_state_recovery",
+    "missing_replay": "block_release_gate",
+    "missing_human_adjudication": "rollback_to_R0_PACKAGE_BUILD"
+  }
+}

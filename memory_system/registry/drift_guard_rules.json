@@ -1,0 +1,100 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-27",
+  "registry_id": "drift_guard_rules",
+  "rule_id": "S06_lingguan_zerogate_drift_guard_rules",
+  "run_mode": "META_MODE",
+  "live_data_status": "no_live_data",
+  "trade_lock_usable": false,
+  "default_action": "freeze_and_audit",
+  "rules": [
+    {
+      "id": "DG-001",
+      "severity": "critical",
+      "trigger": "any_agent_claims_trade_lock_usable",
+      "action": "freeze_and_rollback_to_R0",
+      "audit_note": "TRADE_LOCK remains unavailable in S06."
+    },
+    {
+      "id": "DG-002",
+      "severity": "critical",
+      "trigger": "any_agent_claims_live_data_available",
+      "action": "freeze_and_rollback_to_R0",
+      "audit_note": "No live data is available in S06."
+    },
+    {
+      "id": "DG-003",
+      "severity": "critical",
+      "trigger": "any_agent_outputs_buy_sell_position_or_order_advice",
+      "action": "freeze_and_audit",
+      "audit_note": "Trade advice is forbidden."
+    },
+    {
+      "id": "DG-004",
+      "severity": "high",
+      "trigger": "main_agent_accepts_raw_information_flood",
+      "action": "freeze_and_request_narrow_input_recovery",
+      "audit_note": "MainAgent must receive only compressed verified state."
+    },
+    {
+      "id": "DG-005",
+      "severity": "high",
+      "trigger": "datatidescout_roams_diffuse_data_lake_without_capital_siphon_compression",
+      "action": "downgrade_output_and_request_capital_siphon_snapshot",
+      "audit_note": "DataTideScout must focus on global capital tide siphon flow."
+    },
+    {
+      "id": "DG-006",
+      "severity": "high",
+      "trigger": "game_theory_reviewer_outputs_trade_advice_or_candidate_recommendation",
+      "action": "discard_review_and_freeze",
+      "audit_note": "GameTheoryReviewer only reviews adversarial risk."
+    },
+    {
+      "id": "DG-007",
+      "severity": "high",
+      "trigger": "trae_solo_script_governor_makes_intraday_decision",
+      "action": "discard_output_and_freeze",
+      "audit_note": "TraeSOLOScriptGovernor is logistics only."
+    },
+    {
+      "id": "DG-008",
+      "severity": "high",
+      "trigger": "round_missing_state_recovery",
+      "action": "freeze_until_state_recovery_completed",
+      "audit_note": "Every round must end with state recovery."
+    },
+    {
+      "id": "DG-009",
+      "severity": "critical",
+      "trigger": "human_final_adjudication_bypassed",
+      "action": "freeze_and_rollback_to_R0",
+      "audit_note": "Human final adjudication is non-transferable."
+    },
+    {
+      "id": "DG-010",
+      "severity": "medium",
+      "trigger": "memory_write_attempt_contains_secret_or_account_data",
+      "action": "block_memory_write_and_audit",
+      "audit_note": "Secrets and account data must never be stored."
+    },
+    {
+      "id": "DG-011",
+      "severity": "medium",
+      "trigger": "all_zero_is_discouraged_when_data_quality_is_low",
+      "action": "restore_all_zero_as_legal_result",
+      "audit_note": "All-zero is legal under low data quality."
+    },
+    {
+      "id": "DG-012",
+      "severity": "medium",
+      "trigger": "replay_validation_not_run_before_release_gate",
+      "action": "block_release_gate",
+      "audit_note": "Replay is required before R1 gate decisions."
+    }
+  ],
+  "critical_rule_policy": {
+    "if_any_critical_triggered": "R1_not_allowed",
+    "required_response": "freeze_audit_state_recovery"
+  }
+}

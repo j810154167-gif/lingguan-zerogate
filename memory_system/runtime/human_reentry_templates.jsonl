@@ -1,0 +1,1 @@
+{"event_type":"human_reentry_template","timestamp":"2026-05-27T00:00:00+08:00","run_mode":"META_MODE","trade_lock_usable":false,"template_kind":"R1_reentry","template":"从上一轮 freeze_anchor 恢复 LingGuan ZeroGate R1 受控模拟使用态。","promotion_status":"human_preference_required"}

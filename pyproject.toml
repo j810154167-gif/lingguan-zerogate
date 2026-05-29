@@ -1,0 +1,14 @@
+[project]
+name = "lingguan-zerogate-openclaw-adapter-package"
+version = "0.1.0"
+description = "Zero-reset boundary gatekeeping system for high-risk AI collaboration."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "LingGuan ZeroGate Contributors" }
+]
+keywords = ["ai-safety", "multi-agent", "governance", "boundary", "zero-reset"]
+
+[tool.setuptools]
+py-modules = []

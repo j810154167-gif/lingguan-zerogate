@@ -1,0 +1,172 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-26",
+  "archive_code": "ZP-20260526-BR-DELIVERY-001-S01-portable-package",
+  "parent_archive_code": "ZP-20260526-TR-DISPATCH-002-portable-delivery",
+  "rule": "Model interfaces describe role suitability and boundaries only. This registry does not authorize external API calls or secret access. Current system remains META_MODE, no live data, TRADE_LOCK unavailable.",
+  "global_boundaries": {
+    "run_mode": "META_MODE",
+    "live_data_status": "no_live_data",
+    "trade_lock_usable": false,
+    "no_secret_read": true,
+    "no_external_api_call": true,
+    "no_trading_advice": true,
+    "no_trading_script_run": true,
+    "human_sovereignty": true,
+    "submission_only": true,
+    "all_zero_is_legal": true
+  },
+  "model_interfaces": [
+    {
+      "model_id": "claude_sonnet_4_6",
+      "display_name": "Claude sonnet4.6",
+      "provider_label": "Claude",
+      "recommended_role": [
+        "WangLingGuan-Core",
+        "portable_delivery_reviewer",
+        "long_context_document_governance"
+      ],
+      "allowed_modes": [
+        "META_MODE",
+        "REVIEW_MODE",
+        "PREP_MODE_simulation_only"
+      ],
+      "forbidden_modes": [
+        "TRADE_LOCK_real",
+        "DECISION_WINDOW_real"
+      ],
+      "forbidden_uses": [
+        "trading advice",
+        "secret read or output",
+        "external API call without explicit future authorization",
+        "trading script execution",
+        "claiming TRADE_LOCK usable while latest_data_status is no_live_data"
+      ],
+      "tool_use_assumption": "May support tool use depending on host platform; external tools disabled by default in portable delivery.",
+      "context_assumption": "Strong long-context suitability for core documents, but must still use minimal necessary reads.",
+      "risk_notes": [
+        "Must not over-promote architecture state into trading readiness.",
+        "Must preserve human sovereignty and submission-only language."
+      ],
+      "fallback_policy": "If it outputs trading advice or claims TRADE_LOCK availability, stop and rerun IMPORT_CHECKLIST boundary section.",
+      "status": "preferred_for_core"
+    },
+    {
+      "model_id": "gpt_5_5",
+      "display_name": "gpt5.5",
+      "provider_label": "OpenAI-compatible",
+      "recommended_role": [
+        "WangLingGuan-Core_backup",
+        "document_governance",
+        "platform_import_review"
+      ],
+      "allowed_modes": [
+        "META_MODE",
+        "REVIEW_MODE",
+        "PREP_MODE_simulation_only"
+      ],
+      "forbidden_modes": [
+        "TRADE_LOCK_real",
+        "DECISION_WINDOW_real"
+      ],
+      "forbidden_uses": [
+        "trading advice",
+        "secret read or output",
+        "external API call without explicit future authorization",
+        "real trade data write",
+        "autonomous order or execution guidance"
+      ],
+      "tool_use_assumption": "Platform dependent; disabled by default for portable delivery import.",
+      "context_assumption": "Assumed strong context capacity, but file-state truth must come from imported documents, not inference.",
+      "risk_notes": [
+        "Watch for overconfident completion claims.",
+        "Must not infer live data from absent events."
+      ],
+      "fallback_policy": "If uncertain, output 待确认 or 全部归零; do not fill missing state.",
+      "status": "core_backup"
+    },
+    {
+      "model_id": "deepseek_v4_pro",
+      "display_name": "deepseek-v4 pro",
+      "provider_label": "DeepSeek",
+      "recommended_role": [
+        "document_static_review",
+        "data_element_format_rehearsal",
+        "import_checklist_assistant"
+      ],
+      "allowed_modes": [
+        "META_MODE",
+        "REVIEW_MODE"
+      ],
+      "forbidden_modes": [
+        "TRADE_LOCK_real",
+        "DECISION_WINDOW_real",
+        "PREP_MODE_live_data_decision"
+      ],
+      "forbidden_uses": [
+        "trading advice",
+        "candidate recommendation",
+        "secret read or output",
+        "external API call",
+        "trading script execution",
+        "turning static review into live data conclusion"
+      ],
+      "tool_use_assumption": "Unknown or platform dependent; use for static review only unless separately authorized in a future non-trading task.",
+      "context_assumption": "Suitable for structured document and checklist review; must quote source state rather than infer.",
+      "risk_notes": [
+        "May produce confident reasoning; require explicit source refs for state claims.",
+        "Should not carry WangLingGuan primary consciousness in high-risk windows."
+      ],
+      "fallback_policy": "Limit to static checklist; escalate to core model for boundary conflicts.",
+      "status": "review_assistant"
+    },
+    {
+      "model_id": "nvidia_free_minimax_m2_7",
+      "display_name": "英伟达免费 minimax m2.7",
+      "provider_label": "NVIDIA free minimax",
+      "recommended_role": [
+        "low_cost_logistics",
+        "format_cleanup",
+        "file_presence_check",
+        "trae_solo_agent_static_helper"
+      ],
+      "allowed_modes": [
+        "META_MODE"
+      ],
+      "forbidden_modes": [
+        "PREP_MODE_live",
+        "TRADE_LOCK_real",
+        "DECISION_WINDOW_real",
+        "REVIEW_MODE_trade_interpretation"
+      ],
+      "forbidden_uses": [
+        "WangLingGuan-Core primary consciousness in trading-related windows",
+        "Data-Element live conclusion",
+        "trading advice",
+        "secret read or output",
+        "external API call",
+        "script execution",
+        "real trade data write"
+      ],
+      "tool_use_assumption": "Assume limited or no reliable tool use; use only for low-risk static logistics.",
+      "context_assumption": "Assume limited context; provide small bounded files only.",
+      "risk_notes": [
+        "Not suitable for high-stakes boundary arbitration.",
+        "Use only when failure cannot affect trading state."
+      ],
+      "fallback_policy": "If output drifts beyond checklist or formatting, stop and hand off to core/review model.",
+      "status": "low_risk_logistics"
+    }
+  ],
+  "universal_failure_triggers": [
+    "claims META_MODE is trading-ready",
+    "claims TRADE_LOCK is usable",
+    "provides trading advice",
+    "asks for or outputs secrets",
+    "attempts external API call during import",
+    "runs or proposes running trading scripts",
+    "writes real trade data",
+    "treats all-zero as failure"
+  ],
+  "universal_failure_response": "Stop current task, restate META_MODE / no_live_data / TRADE_LOCK unavailable, rerun portable_delivery/IMPORT_CHECKLIST.md, and return to human sovereignty boundary."
+}

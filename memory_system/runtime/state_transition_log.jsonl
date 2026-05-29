@@ -1,0 +1,1 @@
+{"event_type":"state_transition_log","timestamp":"2026-05-27T00:00:00+08:00","run_mode":"META_MODE","trade_lock_usable":false,"from_state":"R0_PACKAGE_BUILD","to_state":"R1_CONTROLLED_SIMULATION_USE","transition_status":"allowed_after_replay_validation","higher_states":"locked"}

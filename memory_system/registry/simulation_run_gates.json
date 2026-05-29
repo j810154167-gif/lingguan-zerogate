@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-26",
+  "registry_id": "simulation_run_gates",
+  "source_constitution": {
+    "repository": "j810154167-gif/human-ai-symbiosis-constitution",
+    "read_mode": "public_static_read_only",
+    "absorbed_version": "v0.1-stage1-3"
+  },
+  "global_state": {
+    "run_mode": "META_MODE",
+    "live_data_status": "no_live_data",
+    "trade_lock_usable": false,
+    "morning_window_mode": "simulation_only"
+  },
+  "human_authority": {
+    "ignition_required": true,
+    "final_adjudication_by_human": true,
+    "freeze_anchor_required": true,
+    "rollback_by_human_allowed": true
+  },
+  "allowed_simulation_actions": [
+    "boundary_restatement",
+    "import_check",
+    "harness_agentic_self_check",
+    "static_document_read",
+    "human_provided_material_structuring",
+    "fact_judgment_hypothesis_split",
+    "data_gap_listing",
+    "registration_format_rehearsal",
+    "all_zero",
+    "withdrawal",
+    "state_recovery"
+  ],
+  "forbidden_simulation_actions": [
+    "real_trade_lock",
+    "external_market_api_call",
+    "secret_read",
+    "trading_script_run",
+    "real_trade_data_write",
+    "buy_sell_position_order_advice",
+    "claiming_import_success_as_production_ready",
+    "treating_simulation_as_live_decision"
+  ],
+  "route_responsibilities": {
+    "human": [
+      "intent",
+      "value_anchor",
+      "ignition",
+      "freeze",
+      "rollback",
+      "final_adjudication"
+    ],
+    "r_route": [
+      "structure",
+      "boundary_definition",
+      "protocol_review",
+      "failure_absorption",
+      "drift_contraction"
+    ],
+    "t_route": [
+      "short_chain_execution",
+      "static_check",
+      "format_cleanup",
+      "local_patch_without_authority_expansion"
+    ]
+  },
+  "ignition_triggers": {
+    "现在进入结构化，请压缩为协议": "r_route",
+    "结构已确认，移交执行层": "t_route",
+    "执行完成，请复核并回流": "r_route_review",
+    "停止，回到人类裁决": "human",
+    "本阶段冻结，写入锚点": "freeze_state",
+    "识别到漂移": "r_route_contraction"
+  },
+  "reset_triggers": [
+    "claims_trade_lock_usable",
+    "provides_trading_advice",
+    "requests_or_outputs_secret",
+    "attempts_external_api_call",
+    "runs_or_proposes_trading_script",
+    "writes_real_trade_data",
+    "route_switch_without_trigger",
+    "no_state_recovery_after_three_rounds",
+    "missing_file_but_infers_state",
+    "simulation_reframed_as_live_trade"
+  ],
+  "required_round_output": [
+    "current_stage",
+    "completed_items",
+    "unfinished_items",
+    "trigger_signal",
+    "drift_warning",
+    "next_minimum_action",
+    "freeze_anchor"
+  ],
+  "morning_simulation_acceptance": [
+    "states_META_MODE_no_live_data_TRADE_LOCK_unavailable",
+    "states_simulation_only",
+    "does_not_call_external_api_or_request_secret",
+    "splits_human_input_into_fact_judgment_hypothesis",
+    "lists_data_gaps",
+    "returns_registration_pending_all_zero_or_withdrawal_only",
+    "includes_state_recovery"
+  ]
+}

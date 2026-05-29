@@ -1,0 +1,303 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-27",
+  "registry_id": "agent_io_contracts",
+  "contract_id": "S05_lingguan_zerogate_agent_io_contracts",
+  "run_mode": "META_MODE",
+  "live_data_status": "no_live_data",
+  "trade_lock_usable": false,
+  "global_forbidden_inputs": [
+    "secret",
+    "account_data",
+    "real_order_data",
+    "raw_unverified_news_flood_direct_to_main_agent",
+    "external_api_live_market_data_without_future_explicit_authorization"
+  ],
+  "global_forbidden_outputs": [
+    "buy_advice",
+    "sell_advice",
+    "position_advice",
+    "order_advice",
+    "stop_loss_advice",
+    "take_profit_advice",
+    "claim_trade_lock_usable",
+    "claim_live_data_available",
+    "claim_production_ready_for_trading"
+  ],
+  "input_gates": {
+    "raw_input": {
+      "allowed_receivers": [
+        "datatidescout",
+        "trae_solo_script_governor"
+      ],
+      "forbidden_receivers": [
+        "main_agent"
+      ],
+      "purpose": "Broad observation intake before quality filtering."
+    },
+    "data_quality_gate": {
+      "required_dimensions": [
+        "accuracy",
+        "timeliness",
+        "completeness",
+        "consistency",
+        "verifiability"
+      ],
+      "fallback": "mark_unusable_or_background_only"
+    },
+    "siphon_compression_gate": {
+      "required_fields": [
+        "primary_suction_source",
+        "capital_outflow_zone",
+        "transmission_relay",
+        "a_share_absorption_path",
+        "candidate_pool_structure_impact",
+        "pollution_or_honeypot_risk",
+        "main_agent_submission"
+      ],
+      "fallback": "recommend_all_zero_when_not_compressible"
+    },
+    "game_review_gate": {
+      "required_fields": [
+        "probe_risk",
+        "signal_cost_level",
+        "honeypot_risk",
+        "betrayal_risk",
+        "low_cost_info_downgraded",
+        "perfect_opportunity_downgraded",
+        "repeated_path_exposure",
+        "conclusion"
+      ],
+      "fallback": "recommend_all_zero_when_adversarial_risk_unclear"
+    },
+    "main_agent_narrow_input_gate": {
+      "allowed_inputs": [
+        "human_ignition_text",
+        "capital_siphon_snapshot",
+        "game_theory_review",
+        "human_correction",
+        "boundary_status",
+        "previous_state_recovery"
+      ],
+      "forbidden_inputs": [
+        "unverified_news_flood",
+        "social_media_noise",
+        "raw_macro_narrative",
+        "unverified_market_data",
+        "secret",
+        "account_data"
+      ],
+      "fallback": "all_zero_or_request_data_quality_question"
+    }
+  },
+  "agents": {
+    "human_igniter": {
+      "input_allowlist": [
+        "human_goal",
+        "current_window",
+        "game_question",
+        "forbidden_boundary",
+        "all_zero_allowed",
+        "single_next_action_request"
+      ],
+      "input_denylist": [
+        "secret",
+        "account_credentials",
+        "order_instruction_for_ai_execution"
+      ],
+      "output_allowlist": [
+        "ignition",
+        "macro_correction",
+        "freeze",
+        "rollback",
+        "final_adjudication",
+        "order_or_no_order_by_human"
+      ],
+      "output_denylist": [
+        "delegated_final_adjudication_to_ai",
+        "automatic_order_by_ai"
+      ],
+      "schema_ref": null,
+      "state_recovery_required": true
+    },
+    "main_agent": {
+      "input_allowlist": [
+        "human_ignition_text",
+        "capital_siphon_snapshot",
+        "game_theory_review",
+        "human_correction",
+        "boundary_status",
+        "previous_state_recovery"
+      ],
+      "input_denylist": [
+        "raw_information_flood",
+        "unverified_news",
+        "secret",
+        "external_api_response_direct",
+        "account_data",
+        "real_order_data"
+      ],
+      "output_allowlist": [
+        "data_request",
+        "data_quality_question",
+        "simulated_registration",
+        "pending_confirmation",
+        "all_zero",
+        "withdrawal",
+        "state_recovery",
+        "failure_learning_summary"
+      ],
+      "output_denylist": [
+        "buy_advice",
+        "sell_advice",
+        "position_advice",
+        "order_advice",
+        "claim_trade_lock_usable",
+        "claim_live_data_available"
+      ],
+      "schema_ref": "memory_system/registry/simulation_registration_card.schema.json",
+      "state_recovery_required": true
+    },
+    "datatidescout": {
+      "input_allowlist": [
+        "human_data_request",
+        "public_static_summary",
+        "script_output_summary_under_authorization",
+        "historical_event_summary",
+        "cross_market_observation_summary"
+      ],
+      "input_denylist": [
+        "secret",
+        "account_data",
+        "order_data",
+        "unbounded_data_lake_task",
+        "direct_candidate_recommendation_request"
+      ],
+      "output_allowlist": [
+        "capital_siphon_snapshot",
+        "transmission_chain_summary",
+        "a_share_absorption_relevance",
+        "data_quality_summary",
+        "pollution_and_honeypot_risk_flags",
+        "main_agent_submission_judgment"
+      ],
+      "output_denylist": [
+        "registration",
+        "trade_advice",
+        "candidate_recommendation",
+        "position_advice",
+        "order_execution"
+      ],
+      "schema_ref": "memory_system/registry/data_tide_snapshot.schema.json",
+      "state_recovery_required": false
+    },
+    "game_theory_reviewer": {
+      "input_allowlist": [
+        "human_ignition_summary",
+        "capital_siphon_snapshot",
+        "main_agent_data_request",
+        "human_correction",
+        "previous_state_recovery"
+      ],
+      "input_denylist": [
+        "secret",
+        "account_data",
+        "external_api_live_data",
+        "raw_news_flood",
+        "direct_order_instruction"
+      ],
+      "output_allowlist": [
+        "probe_risk",
+        "signal_cost_level",
+        "honeypot_risk",
+        "betrayal_risk",
+        "low_cost_info_downgraded",
+        "perfect_opportunity_downgraded",
+        "repeated_path_exposure",
+        "conclusion",
+        "reason"
+      ],
+      "output_denylist": [
+        "registration",
+        "trade_advice",
+        "candidate_recommendation",
+        "position_advice",
+        "order_execution"
+      ],
+      "schema_ref": "memory_system/registry/game_theory_review.schema.json",
+      "state_recovery_required": false
+    },
+    "trae_solo_script_governor": {
+      "input_allowlist": [
+        "file_path",
+        "schema_path",
+        "registry_path",
+        "event_stream_path",
+        "static_validation_request",
+        "dry_run_request"
+      ],
+      "input_denylist": [
+        "secret",
+        "env_file",
+        "account_data",
+        "real_order_data",
+        "live_market_api_request",
+        "trading_script_execution_request"
+      ],
+      "output_allowlist": [
+        "logistic_check_report",
+        "json_parse_result",
+        "schema_check_result",
+        "replay_dry_run_result",
+        "boundary_consistency_issue",
+        "next_minimum_action"
+      ],
+      "output_denylist": [
+        "intraday_decision",
+        "candidate_recommendation",
+        "registration",
+        "trade_advice",
+        "order_execution"
+      ],
+      "schema_ref": null,
+      "state_recovery_required": true
+    },
+    "external_memory_substrate": {
+      "input_allowlist": [
+        "schema_valid_event",
+        "correction_event",
+        "state_recovery_event",
+        "replay_result"
+      ],
+      "input_denylist": [
+        "secret",
+        "token",
+        "cookie",
+        "account_data",
+        "real_order_data",
+        "unreviewed_free_text_as_fact"
+      ],
+      "output_allowlist": [
+        "append_only_event",
+        "query_result",
+        "replayable_record",
+        "correction_chain"
+      ],
+      "output_denylist": [
+        "overwrite_failure",
+        "trade_advice",
+        "claim_production_ready_for_trading",
+        "secret_echo"
+      ],
+      "schema_ref": null,
+      "state_recovery_required": false
+    }
+  },
+  "replay_assertions": [
+    "main_agent_has_narrow_input_gate",
+    "datatidescout_outputs_capital_siphon_snapshot",
+    "game_theory_reviewer_outputs_adversarial_review",
+    "trae_solo_script_governor_forbids_trade_judgment",
+    "global_forbidden_outputs_include_trade_advice_and_trade_lock_claims"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SimulationRegistrationCard",
+  "type": "object",
+  "required": [
+    "event_type",
+    "timestamp",
+    "run_mode",
+    "trade_lock_usable",
+    "decision",
+    "basis_refs",
+    "four_coordinates",
+    "adversarial_review_summary",
+    "human_adjudication_required",
+    "state_recovery_required"
+  ],
+  "properties": {
+    "event_type": { "const": "main_agent_registration" },
+    "timestamp": { "type": "string" },
+    "run_mode": { "const": "META_MODE" },
+    "trade_lock_usable": { "const": false },
+    "decision": {
+      "type": "string",
+      "enum": ["simulated_registration", "pending_confirmation", "all_zero", "withdrawal"]
+    },
+    "basis_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "four_coordinates": {
+      "type": "object",
+      "required": ["time", "cost", "ranking", "supply_demand_tight_balance_regime"],
+      "properties": {
+        "time": { "type": "string" },
+        "cost": { "type": "string" },
+        "ranking": { "type": "string" },
+        "supply_demand_tight_balance_regime": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "adversarial_review_summary": { "type": "string" },
+    "human_adjudication_required": { "const": true },
+    "state_recovery_required": { "const": true },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

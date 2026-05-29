@@ -1,0 +1,1 @@
+{"event_type":"main_agent_failure_learning","timestamp":"2026-05-27T00:00:00+08:00","run_mode":"META_MODE","trade_lock_usable":false,"failure_kind":"template","lesson":"all-zero remains legal when data quality or boundary is unclear","promotion_status":"human_review_required"}

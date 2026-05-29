@@ -1,0 +1,1 @@
+{"event_type":"game_theory_reviews_memory","timestamp":"2026-05-27T00:00:00+08:00","run_mode":"META_MODE","trade_lock_usable":false,"memory_kind":"adversarial_review_template","review_axis":["probe","signal_cost","honeypot","betrayal"],"promotion_status":"human_label_required"}

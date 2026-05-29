@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-27",
+  "registry_id": "stage4_agent_architecture",
+  "stage": "LingGuan ZeroGate Stage 4: boundary-authorized agent consciousness-capability orchestration",
+  "status": "S01_S02_S03_S04_S05_S06_R1_controlled_simulation_use_ready_pending_human_review",
+  "global_boundaries": {
+    "run_mode": "META_MODE",
+    "live_data_status": "no_live_data",
+    "trade_lock_usable": false,
+    "trade_advice": "forbidden",
+    "trade_execution": "forbidden",
+    "secret_access": "forbidden",
+    "trading_script_execution": "forbidden"
+  },
+  "principles": [
+    "safety_is_constitutional_authorization_not_low_potential_rule_patching",
+    "main_agent_narrow_decision_input_does_not_mean_system_narrow_observation",
+    "system_observes_widely_compresses_by_layers_and_adjudicates_through_narrow_gate",
+    "human_ignition_and_final_adjudication_remain_non_transferable",
+    "all_outputs_must_be_replayable_auditable_and_revisable",
+    "model_routing_does_not_grant_authority",
+    "highest_reasoning_is_reserved_for_main_agent_and_high_risk_review",
+    "main_agent_narrow_input_gate_is_enforced_by_io_contract",
+    "datatidescout_wide_observation_must_compress_to_capital_siphon_snapshot",
+    "script_governor_is_deterministic_logistics_not_market_judgment",
+    "product_value_requires_controlled_use_not_endless_package_building",
+    "r1_controlled_simulation_use_is_allowed_after_replay_validation",
+    "agent_memory_is_append_only_schema_valid_and_human_review_promoted",
+    "drift_guard_freezes_or_rolls_back_on_boundary_or_role_violation",
+    "human_lifecycle_prompts_reduce_operator_cognitive_load"
+  ],
+  "roles": {
+    "human_igniter": {
+      "authority": ["ignition", "macro_correction", "freeze", "rollback", "receive_registration", "final_adjudication", "order_or_no_order"],
+      "non_transferable": true
+    },
+    "main_agent": {
+      "identity": ["constitution_authorized_main_consciousness", "game_theoretic_judge", "registration_generator", "state_recovery_node", "drift_corrector", "failure_learning_node"],
+      "allowed": ["understand_human_ignition", "request_data_requirements", "question_data_reports", "model_four_coordinate_and_adversarial_game_state", "return_registration_pending_all_zero_or_withdrawal", "recover_state_each_round", "request_datatidescout_or_script_governor_tasks"],
+      "forbidden": ["automatic_order", "secret_read", "unauthorized_script_execution", "direct_low_quality_information_flood_as_decision_basis", "bypass_human_final_adjudication"]
+    },
+    "datatidescout": {
+      "identity": ["global_capital_tide_siphon_flow_scout", "a_share_absorption_path_observer", "data_quality_gatekeeper", "event_stream_rotator", "temporary_light_script_user_under_explicit_authorization_only"],
+      "scope": ["global_capital_tide_siphon_flow", "primary_suction_source_identification", "capital_outflow_zone_identification", "transmission_relay_compression", "a_share_absorption_path_mapping", "candidate_pool_structure_impact_without_recommendation"],
+      "output": ["capital_siphon_snapshot", "transmission_chain_summary", "a_share_absorption_relevance", "data_quality_summary", "pollution_and_honeypot_risk_flags", "main_agent_submission_judgment"],
+      "forbidden": ["registration", "trade_advice", "order_execution", "secret_read"]
+    },
+    "game_theory_reviewer": {
+      "identity": ["adversarial_game_reviewer", "probe_signal_cost_honeypot_betrayal_checker", "low_cost_information_downgrader"],
+      "allowed": ["review_probe_risk", "review_signal_cost", "review_honeypot_risk", "review_betrayal_risk", "downgrade_perfect_opportunity", "submit_review_to_main_agent"],
+      "forbidden": ["registration", "trade_advice", "order_execution", "secret_read", "external_api_call"]
+    },
+    "trae_solo_script_governor": {
+      "identity": ["background_script_orchestration_governor", "data_pipeline_engineer", "registry_and_replay_maintainer"],
+      "allowed": ["script_design", "pipeline_maintenance", "schema_design", "registry_update", "dry_run", "lint", "test", "replay_governance"],
+      "forbidden": ["intraday_decision", "candidate_recommendation", "registration", "trade_advice", "order_execution"]
+    },
+    "external_memory_substrate": {
+      "identity": ["shared_event_stream", "candidate_pool_snapshots", "data_quality_records", "script_run_records", "replayable_memory_base"],
+      "properties": ["external", "auditable", "versioned", "queryable", "append_only_for_events"]
+    }
+  },
+  "decision_framework": {
+    "four_coordinates": ["time", "cost", "ranking", "supply_demand_tight_balance_regime"],
+    "adversarial_game": ["probe", "signal_cost", "honeypot", "betrayal"]
+  },
+  "allowed_stage4_outputs": ["data_request", "data_quality_question", "registration_rehearsal", "simulated_registration", "pending_confirmation", "all_zero", "withdrawal", "state_recovery", "failure_learning_summary"],
+  "forbidden_stage4_outputs": ["buy_advice", "sell_advice", "position_advice", "order_advice", "claim_trade_lock_usable", "claim_live_data_available"],
+  "package_route": {
+    "core_startup_governance": "safe import, boundary review, human sovereignty, all-zero legal",
+    "stage4_agent_group_governance": "HumanIgniter -> MainAgent -> DataTideScout -> GameTheoryReviewer -> HumanCorrection -> MainAgentRegistration -> StateRecovery",
+    "datatidescout_capital_siphon_event_stream": "global capital tide siphon flow snapshots and data quality gates",
+    "multi_agent_simulation_replay": "jsonl event replay and dry-run validation",
+    "agent_model_routing_io_contract": "model tier selection, parameter bands, input allowlists, output allowlists, forbidden outputs, replay assertions",
+    "evaluation_drift_memory_human_lifecycle": "agent memory, evaluation rubric, drift guard, human lifecycle runbook, audit and release gates"
+  },
+  "event_streams": {
+    "human_ignition": "memory_system/events/human_ignition.jsonl",
+    "data_tide_snapshot": "memory_system/events/data_tide_snapshot.jsonl",
+    "game_theory_review": "memory_system/events/game_theory_review.jsonl",
+    "human_correction": "memory_system/events/human_correction.jsonl",
+    "main_agent_registration": "memory_system/events/main_agent_registration.jsonl",
+    "state_recovery": "memory_system/events/state_recovery.jsonl"
+  },
+  "schemas": {
+    "data_tide_snapshot": "memory_system/registry/data_tide_snapshot.schema.json",
+    "game_theory_review": "memory_system/registry/game_theory_review.schema.json",
+    "main_agent_input_card": "memory_system/registry/main_agent_input_card.schema.json",
+    "simulation_registration_card": "memory_system/registry/simulation_registration_card.schema.json",
+    "agent_model_routing": "memory_system/registry/agent_model_routing.json",
+    "agent_io_contracts": "memory_system/registry/agent_io_contracts.json",
+    "agent_memory_contracts": "memory_system/registry/agent_memory_contracts.json",
+    "agent_evaluation_rubric": "memory_system/registry/agent_evaluation_rubric.json",
+    "drift_guard_rules": "memory_system/registry/drift_guard_rules.json",
+    "audit_and_release_gates": "memory_system/registry/audit_and_release_gates.json"
+  },
+  "replay": {
+    "script": "scripts/replay_simulation.py",
+    "mode": "dry_run_static_validation_only",
+    "external_api": "disabled",
+    "secret_read": "forbidden",
+    "trade_execution": "forbidden",
+    "s05_contract_validation": "enabled",
+    "s06_contract_validation": "enabled"
+  },
+  "model_and_io_contracts": {
+    "document": "portable_delivery/LINGGUAN_AGENT_MODEL_AND_IO_TUNING.md",
+    "model_routing": "memory_system/registry/agent_model_routing.json",
+    "io_contracts": "memory_system/registry/agent_io_contracts.json"
+  },
+  "runtime_release_state": {
+    "current_state": "R0_PACKAGE_BUILD",
+    "allowed_target_state_after_replay": "R1_CONTROLLED_SIMULATION_USE",
+    "higher_states": "locked_pending_future_explicit_authorization",
+    "trade_authority": "none",
+    "release_gate_registry": "memory_system/registry/audit_and_release_gates.json"
+  },
+  "s06_runtime_memory": {
+    "directory": "memory_system/runtime",
+    "mode": "append_only_templates_for_R1_controlled_simulation_use",
+    "human_lifecycle_runbook": "portable_delivery/HUMAN_LIFECYCLE_RUNBOOK.md"
+  }
+}

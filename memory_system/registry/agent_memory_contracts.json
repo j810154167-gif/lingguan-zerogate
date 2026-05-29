@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "updated_at": "2026-05-27",
+  "registry_id": "agent_memory_contracts",
+  "contract_id": "S06_lingguan_zerogate_agent_memory_contracts",
+  "run_mode": "META_MODE",
+  "live_data_status": "no_live_data",
+  "trade_lock_usable": false,
+  "purpose": "Define agent-specific memory boundaries for R1 controlled simulation use without granting live data, secret, API, script, or trade authority.",
+  "global_memory_rules": {
+    "write_mode": "append_only",
+    "correction_mode": "append_correction_event_not_overwrite",
+    "human_approval_required_for_persistent_promotion": true,
+    "secret_storage": "forbidden",
+    "account_data_storage": "forbidden",
+    "real_order_data_storage": "forbidden",
+    "trade_advice_storage_as_fact": "forbidden"
+  },
+  "agents": {
+    "main_agent": {
+      "memory_files": [
+        "memory_system/runtime/main_agent_state_memory.jsonl",
+        "memory_system/runtime/main_agent_failure_learning.jsonl",
+        "memory_system/runtime/main_agent_human_preference_anchors.jsonl",
+        "memory_system/runtime/main_agent_freeze_anchors.jsonl"
+      ],
+      "remember_allowlist": ["human_preference_anchor", "ignition_pattern", "macro_correction_pattern", "state_recovery", "failure_learning", "all_zero_reason", "withdrawal_reason", "four_coordinate_history", "adversarial_misread"],
+      "remember_denylist": ["unverified_news_flood", "raw_market_noise", "social_media_noise", "secret", "account_data", "real_order_data", "trade_advice_as_fact"],
+      "promotion_gate": "human_review_required",
+      "forget_or_downgrade_rule": "downgrade_when_unverified_or_boundary_unclear"
+    },
+    "datatidescout": {
+      "memory_files": [
+        "memory_system/runtime/data_tide_snapshots_memory.jsonl",
+        "memory_system/runtime/data_quality_findings.jsonl",
+        "memory_system/runtime/capital_siphon_patterns.jsonl",
+        "memory_system/runtime/pollution_source_registry.jsonl"
+      ],
+      "remember_allowlist": ["capital_siphon_snapshot", "primary_suction_source", "capital_outflow_zone", "transmission_chain", "a_share_absorption_path", "data_quality_finding", "pollution_risk", "honeypot_risk"],
+      "remember_denylist": ["trade_advice", "candidate_recommendation", "position_advice", "order_execution", "secret", "account_data"],
+      "promotion_gate": "quality_and_verifiability_review_required",
+      "forget_or_downgrade_rule": "downgrade_low_verifiability_sources"
+    },
+    "game_theory_reviewer": {
+      "memory_files": [
+        "memory_system/runtime/game_theory_reviews_memory.jsonl",
+        "memory_system/runtime/adversarial_pattern_library.jsonl",
+        "memory_system/runtime/honeypot_casebook.jsonl",
+        "memory_system/runtime/betrayal_casebook.jsonl"
+      ],
+      "remember_allowlist": ["probe_pattern", "signal_cost_pattern", "honeypot_pattern", "betrayal_pattern", "perfect_opportunity_failure", "crowded_path_failure", "consensus_reversal_case"],
+      "remember_denylist": ["trade_advice", "candidate_recommendation", "position_advice", "order_execution", "secret", "account_data"],
+      "promotion_gate": "failure_or_review_case_requires_human_label",
+      "forget_or_downgrade_rule": "downgrade_when_review_basis_not_replayable"
+    },
+    "trae_solo_script_governor": {
+      "memory_files": [
+        "memory_system/runtime/script_governor_runs.jsonl",
+        "memory_system/runtime/schema_migration_log.jsonl",
+        "memory_system/runtime/replay_validation_runs.jsonl",
+        "memory_system/runtime/boundary_violation_findings.jsonl"
+      ],
+      "remember_allowlist": ["schema_change", "script_run_result", "replay_validation_result", "failed_command", "field_compatibility_issue", "boundary_violation_finding"],
+      "remember_denylist": ["intraday_decision", "candidate_recommendation", "trade_advice", "secret", "account_data", "real_order_data"],
+      "promotion_gate": "static_validation_required",
+      "forget_or_downgrade_rule": "do_not_promote_failed_or_unverified_runs"
+    },
+    "human_igniter": {
+      "memory_files": [
+        "memory_system/runtime/human_lifecycle_audit.jsonl",
+        "memory_system/runtime/human_reentry_templates.jsonl"
+      ],
+      "remember_allowlist": ["startup_template_used", "ignition_template_used", "correction_template_used", "freeze_template_used", "all_zero_template_used", "audit_template_used", "operator_friction"],
+      "remember_denylist": ["secret", "account_data", "delegated_final_adjudication_to_ai"],
+      "promotion_gate": "human_explicit_preference_required",
+      "forget_or_downgrade_rule": "downgrade_templates_that_increase_human_cognitive_load"
+    },
+    "external_memory_substrate": {
+      "memory_files": [
+        "memory_system/runtime/release_gate_decisions.jsonl",
+        "memory_system/runtime/state_transition_log.jsonl"
+      ],
+      "remember_allowlist": ["append_only_event", "correction_event", "state_transition", "release_gate_decision", "audit_result"],
+      "remember_denylist": ["secret", "token", "cookie", "account_data", "real_order_data", "unreviewed_free_text_as_fact"],
+      "promotion_gate": "schema_valid_and_replayable",
+      "forget_or_downgrade_rule": "append_correction_instead_of_overwrite"
+    }
+  }
+}

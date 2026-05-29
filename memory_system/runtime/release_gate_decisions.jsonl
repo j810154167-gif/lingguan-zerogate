@@ -1,0 +1,1 @@
+{"event_type":"release_gate_decision","timestamp":"2026-05-27T00:00:00+08:00","run_mode":"META_MODE","trade_lock_usable":false,"from_state":"R0_PACKAGE_BUILD","target_state":"R1_CONTROLLED_SIMULATION_USE","gate_status":"allowed_for_controlled_simulation_use","trade_authority":"none","notes":"template decision; requires current replay validation before use"}
