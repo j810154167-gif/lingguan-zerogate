@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# A0 编排运行产物（每轮 run 的 run_id/时间戳各异，属可重生成的临时审计产物）
+memory_system/runtime/runs/
